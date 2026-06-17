@@ -7,6 +7,8 @@ import { User } from './user/entity/user.entity';
 import { AuthController } from './auth/auth.controller';
 import { AuthModule } from './auth/auth.module';
 import { ProfileModule } from './profile/profile.module';
+import { PostModule } from './post/post.module';
+import { Post } from './post/entities/post.entity';
 
 @Module({
   controllers: [AppController],
@@ -20,11 +22,12 @@ import { ProfileModule } from './profile/profile.module';
       username: 'root',
       password: 'ZakiMySQL1!',
       database: 'post-nest',
-      entities: [User],
+      entities: [User, Post],
       synchronize: true,
     }),
     AuthModule,
     ProfileModule,
+    PostModule,
   ],
 })
 export class AppModule {}

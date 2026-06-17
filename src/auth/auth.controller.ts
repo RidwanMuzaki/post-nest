@@ -9,6 +9,6 @@ export class AuthController {
   @UseGuards(AuthGuard('local'))
   @Post('/login')
   async login(@Request() req: any) {
-    return this.authService.login(req);
+    return this.authService.login(req.user);
   }
 }
